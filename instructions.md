@@ -17,6 +17,7 @@ aws configure
 Change to the scripts directory and create a backup of the script:
 
 ```bash
+cd ~/sysops-activity-files/starters
 cp create-lamp-instance.sh create-lamp-instance.backup
 ```
 
@@ -34,11 +35,11 @@ For easier analysis, copy the script into your IDE so it is easier to read.
 
 ## 6. Compare the original script with the notes
 
-There are some issues in `create-lamp-instance.sh`. I documented my observations as comments. If anything is still unclear, read `activity3.txt` and compare it side by side with `create-lamp-instance.sh`.
+There are some issues in `create-lamp-instance.sh`. I documented my observations as comments in that file and also extracted some commands to run separately in `activity3.txt`. If anything is still unclear, read `activity3.txt` and compare it side by side with `create-lamp-instance.sh` and read the comments.
 
 ## 7. Review the fixed script
 
-Open `create-lamp-instance-fixed.sh`. I made the following changes and included comparison screenshots showing the fixed version on the right and the original on the left:
+Open `create-lamp-instance-fixed.sh`. I made the following changes and included comparison screenshots showing the fixed version on the left and the original on the right:
 
 - Removed filter arguments: ![alt text](image.png)
 - Fixed the port number in the security group: ![alt text](image-1.png)
@@ -67,7 +68,7 @@ Run the script again:
 ./create-lamp-instance.sh
 ```
 
-Wait about 5 to 10 minutes because the user data needs time to create the database and unzip the website source code. If you followed the steps correctly, you should be able to open the website.
+Wait about 5 to 10 minutes because the instance need some time to bootup and user data needs time to create the database and unzip the website source code. If you followed the steps correctly, you should be able to open the website.
 
 Use this link:
 
