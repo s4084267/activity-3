@@ -1,3 +1,16 @@
+## Files in this Repo
+
+- [acitivy3.txt](acitivy3.txt)
+- [create-lamp-instance-fixed.sh](create-lamp-instance-fixed.sh)
+- [create-lamp-instance-userdata.txt](create-lamp-instance-userdata.txt)
+- [create-lamp-instance.sh](create-lamp-instance.sh)
+- [image-1.png](image-1.png)
+- [image-2.png](image-2.png)
+- [image.png](image.png)
+- [instructions.md](instructions.md)
+- [README.md](README.md)
+- [script_output.txt](script_output.txt)
+
 # Activity 3 Instructions
 
 ## 1. Connect to the CLI instance
