@@ -1,0 +1,100 @@
+Running create-instance.sh on 2026-04-20 03:12:42
+
+Region: eu-west-2
+Instance Type: t2.small
+Profile: default
+
+Looking up account values...
+
+The config profile (default) could not be found
+VPC: 
+
+The config profile (default) could not be found
+Subnet Id: 
+
+The config profile (default) could not be found
+Key: 
+
+The config profile (default) could not be found
+AMI ID: 
+
+The config profile (default) could not be found
+
+The config profile (default) could not be found
+
+Creating a new security group...
+
+The config profile (default) could not be found
+Security Group: 
+
+Opening port 22 in the new security group
+
+The config profile (default) could not be found
+Opening port 80 in the new security group
+
+The config profile (default) could not be found
+
+Creating an EC2 instance in eu-west-2
+
+The config profile (default) could not be found
+[ec2-user@cli-host starters]$ aws configure
+
+Default region name [None]: us-east-1
+Default output format [None]: json
+[ec2-user@cli-host starters]$ ./create-lamp-instance.sh
+
+Running create-instance.sh on 2026-04-20 03:14:54
+
+Region: eu-west-2
+Instance Type: t2.small
+Profile: default
+
+Looking up account values...
+VPC: 
+Subnet Id: 
+Key: vockey
+AMI ID: ami-0b4651dead4a2b7f9
+
+Creating a new security group...
+Note: AWS CLI version 2, the latest major version of the AWS CLI, is now stable and recommended for general use. For more information, see the AWS CLI version 2 installation instructions at: https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+aws: error: argument --vpc-id: expected one argument
+Security Group: 
+
+Opening port 22 in the new security group
+Note: AWS CLI version 2, the latest major version of the AWS CLI, is now stable and recommended for general use. For more information, see the AWS CLI version 2 installation instructions at: https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+aws: error: argument --group-id: expected one argument
+Opening port 80 in the new security group
+Note: AWS CLI version 2, the latest major version of the AWS CLI, is now stable and recommended for general use. For more information, see the AWS CLI version 2 installation instructions at: https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+aws: error: argument --group-id: expected one argument
+
+Creating an EC2 instance in eu-west-2
+Note: AWS CLI version 2, the latest major version of the AWS CLI, is now stable and recommended for general use. For more information, see the AWS CLI version 2 installation instructions at: https://docs.aws.amazon.com/cli/latest/userguide/install-cliv2.html
+
+usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]
+To see help text, you can run:
+
+  aws help
+  aws <command> help
+  aws <command> <subcommand> help
+aws: error: argument --subnet-id: expected one argument

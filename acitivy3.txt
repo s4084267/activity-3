@@ -1,0 +1,118 @@
+    52.87.210.240
+
+ssh -i activity3.pem ec2-user@13.222.228.106
+
+1. remove all inherited permissions from the file: icacls .\activity3.pem /inheritance:r
+2. Grant explicit Read-Only permission to your current Windows user: icacls .\activity3.pem /grant:r "$($env:USERNAME):(R)"
+
+cd ~/sysops-activity-files/starters
+cp create-lamp-instance.sh create-lamp-instance.backup
+
+
+runing bash scripts:
+./create-lamp-instance.sh
+
+The following command looks for MomPopCafe VPC in eu-west-2. if we check the the VPC console and set the region to Landon(eu-west-2) 
+we can see there a VPC already created for us but it doesn't have a name.
+
+aws ec2 describe-vpcs \
+--filters "Name=tag:Name,Values='MomPopCafe VPC'" \
+--region eu-west-2 \
+--profile default
+
+now i know there is not a VPC with that name so i run the following command:
+
+aws ec2 describe-vpcs \
+--region eu-west-2 \
+--profile default
+
+Output:
+{
+    "Vpcs": [
+        {
+            "VpcId": "vpc-0a55858f4a3390197", 
+            "InstanceTenancy": "default", 
+            "CidrBlockAssociationSet": [
+                {
+                    "AssociationId": "vpc-cidr-assoc-0032a3efadd1d39a9", 
+                    "CidrBlock": "172.31.0.0/16", 
+                    "CidrBlockState": {
+                        "State": "associated"
+                    }
+                }
+            ], 
+            "State": "available", 
+            "DhcpOptionsId": "dopt-0f12668dfa1229a6c", 
+            "OwnerId": "339713186225", 
+            "CidrBlock": "172.31.0.0/16", 
+            "IsDefault": true
+        }
+    ]
+}
+
+
+go to VPC console and open subnets in the eu-west-2 region
+you don't see any subnet with this name: MomPopCafe Public Subnet 1
+so that's why the following command can't find anything
+
+aws ec2 describe-subnets \
+--filters "Name=tag:Name,Values='MomPopCafe Public Subnet 1'" \
+--region eu-west-2 \
+--profile default \
+--query "Subnets[?contains(AvailabilityZone, 'eu-west-2a')]"
+
+So if we explore the vpc console we can find that there is a public in eu-west-2a AZ but doesn't have name tag
+so to get details of that subnet i run the following command:
+
+aws ec2 describe-subnets \
+--region eu-west-2 \
+--profile default \
+--filters "Name=availability-zone,Values=eu-west-2a" \
+--query "Subnets[*].{ID:SubnetId,VPC:VpcId,CIDR:CidrBlock,Tags:Tags}"
+
+output:
+[
+    {
+        "CIDR": "172.31.16.0/20", 
+        "ID": "subnet-037e2e9cb6a3be2c6", 
+        "VPC": "vpc-0a55858f4a3390197", 
+        "Tags": null
+    }
+]
+
+
+
+The following command find the vockey key pair and then we uses it for creating instance 
+But the problem with this is vockey is in us-east-1 but the new instance we create will be in eu-weast-2
+so basically it's useless and the new instance will not have a key pair for ssh
+we can create a new key pair in that region but i prefer using ec2 instance connect from ec2 management console
+
+aws ec2 describe-key-pairs \
+--profile default
+
+
+
+
+aws ssm get-parameters \
+--names '/aws/service/ami-amazon-linux-latest/amzn2-ami-hvm-x86_64-gp2' \
+--profile default \
+--region eu-west-2
+
+
+aws ec2 describe-instances \
+--region eu-west-2 \
+--profile default \
+--filters "Name=tag:Name,Values=mompopcafeserver" "Name=instance-state-name,Values=running"
+
+aws ec2 describe-security-groups \
+--region eu-west-2 \
+--query "SecurityGroups[?contains(GroupName, 'mompopcafeSG')]" \
+--profile default
+
+
+aws ec2 create-security-group --group-name "mompopcafeSG" \
+--description "mompopcafeSG" \
+--region eu-west-2 \
+--group-name "mompopcafeSG" \
+--vpc-id  --profile default
+
